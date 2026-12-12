@@ -1,0 +1,12 @@
+{
+  "suite": "routing",
+  "description": "Deterministic Router.score() route expectations with default thresholds (moe=0.6, hybrid=0.85). No model calls.",
+  "cases": [
+    {"id": "route-greeting-dense", "type": "routing", "query": "hi", "expected_route": "dense"},
+    {"id": "route-simple-question-dense", "type": "routing", "query": "what time is it", "expected_route": "dense"},
+    {"id": "route-empty-dense", "type": "routing", "query": "", "expected_route": "dense"},
+    {"id": "route-memory-complex-moe", "type": "routing", "query": "Compare and analyze the two options from my notes. What did I say about this earlier? First collect criteria, then evaluate each option, and then synthesize a recommendation. Search my notes.", "expected_route": "moe"},
+    {"id": "route-multistep-hybrid", "type": "routing", "query": "1. Compare option A. 2. Analyze option B. Then synthesize a recommendation based on what I said in my notes. Search my notes for the details.", "expected_route": "hybrid"},
+    {"id": "route-force-moe-flag", "type": "routing", "query": "hi", "force_moe": true, "expected_route": "moe"}
+  ]
+}

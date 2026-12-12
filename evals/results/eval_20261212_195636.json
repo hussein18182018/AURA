@@ -1,0 +1,197 @@
+{
+  "timestamp": "20261212_195636",
+  "passed": 27,
+  "failed": 0,
+  "total": 27,
+  "results": [
+    {
+      "suite": "skill_and_error_handling",
+      "id": "skill-by-name-secretary",
+      "type": "skill_by_name",
+      "passed": true,
+      "detail": "skill=secretary expected=secretary"
+    },
+    {
+      "suite": "skill_and_error_handling",
+      "id": "skill-by-name-case-insensitive",
+      "type": "skill_by_name",
+      "passed": true,
+      "detail": "skill=researcher expected=researcher"
+    },
+    {
+      "suite": "skill_and_error_handling",
+      "id": "skill-by-task-type-research",
+      "type": "skill_by_task_type",
+      "passed": true,
+      "detail": "skill=researcher expected=researcher"
+    },
+    {
+      "suite": "skill_and_error_handling",
+      "id": "skill-by-task-type-advisor",
+      "type": "skill_by_task_type",
+      "passed": true,
+      "detail": "skill=advisor expected=advisor"
+    },
+    {
+      "suite": "skill_and_error_handling",
+      "id": "skill-missing-by-name",
+      "type": "skill_by_name",
+      "passed": true,
+      "detail": "skill=None expected=None"
+    },
+    {
+      "suite": "skill_and_error_handling",
+      "id": "error-registry-get-missing",
+      "type": "registry_get",
+      "passed": true,
+      "detail": "tool=None expected=None"
+    },
+    {
+      "suite": "skill_and_error_handling",
+      "id": "error-registry-match-from-empty",
+      "type": "registry_match_from",
+      "passed": true,
+      "detail": "matched=None expected=None"
+    },
+    {
+      "suite": "skill_and_error_handling",
+      "id": "error-resolver-query-unrelated",
+      "type": "skill_by_query",
+      "passed": true,
+      "detail": "skill=None expected=None"
+    },
+    {
+      "suite": "routing",
+      "id": "route-greeting-dense",
+      "type": "routing",
+      "passed": true,
+      "detail": "route=dense score=0.001 expected=dense"
+    },
+    {
+      "suite": "routing",
+      "id": "route-simple-question-dense",
+      "type": "routing",
+      "passed": true,
+      "detail": "route=dense score=0.007 expected=dense"
+    },
+    {
+      "suite": "routing",
+      "id": "route-empty-dense",
+      "type": "routing",
+      "passed": true,
+      "detail": "route=dense score=0.0 expected=dense"
+    },
+    {
+      "suite": "routing",
+      "id": "route-memory-complex-moe",
+      "type": "routing",
+      "passed": true,
+      "detail": "route=moe score=0.82 expected=moe"
+    },
+    {
+      "suite": "routing",
+      "id": "route-multistep-hybrid",
+      "type": "routing",
+      "passed": true,
+      "detail": "route=hybrid score=0.94 expected=hybrid"
+    },
+    {
+      "suite": "routing",
+      "id": "route-force-moe-flag",
+      "type": "routing",
+      "passed": true,
+      "detail": "route=moe score=0.6 expected=moe"
+    },
+    {
+      "suite": "tool_execution",
+      "id": "reminder-lifecycle",
+      "type": "reminder_lifecycle",
+      "passed": true,
+      "detail": "lifecycle ok (created_id=1)"
+    },
+    {
+      "suite": "tool_execution",
+      "id": "reminder-add-second",
+      "type": "reminder_lifecycle",
+      "passed": true,
+      "detail": "lifecycle ok (created_id=2)"
+    },
+    {
+      "suite": "tool_selection",
+      "id": "tool-reminder-add",
+      "type": "tool_match",
+      "passed": true,
+      "detail": "matched=reminder_add expected=reminder_add"
+    },
+    {
+      "suite": "tool_selection",
+      "id": "tool-reminder-list",
+      "type": "tool_match",
+      "passed": true,
+      "detail": "matched=reminder_list expected=reminder_list"
+    },
+    {
+      "suite": "tool_selection",
+      "id": "tool-reminder-complete",
+      "type": "tool_match",
+      "passed": true,
+      "detail": "matched=reminder_complete expected=reminder_complete"
+    },
+    {
+      "suite": "tool_selection",
+      "id": "tool-memory-search",
+      "type": "tool_match",
+      "passed": true,
+      "detail": "matched=memory_search expected=memory_search"
+    },
+    {
+      "suite": "tool_selection",
+      "id": "tool-memory-write",
+      "type": "tool_match",
+      "passed": true,
+      "detail": "matched=memory_write expected=memory_write"
+    },
+    {
+      "suite": "tool_selection",
+      "id": "tool-web-search",
+      "type": "tool_match",
+      "passed": true,
+      "detail": "matched=web_search expected=web_search"
+    },
+    {
+      "suite": "tool_selection",
+      "id": "tool-local-search",
+      "type": "tool_match",
+      "passed": true,
+      "detail": "matched=local_search expected=local_search"
+    },
+    {
+      "suite": "tool_selection",
+      "id": "tool-system-monitor",
+      "type": "tool_match",
+      "passed": true,
+      "detail": "matched=system_monitor expected=system_monitor"
+    },
+    {
+      "suite": "tool_selection",
+      "id": "tool-claude-delegation",
+      "type": "tool_match",
+      "passed": true,
+      "detail": "matched=claude_delegation expected=claude_delegation"
+    },
+    {
+      "suite": "tool_selection",
+      "id": "tool-file-reader",
+      "type": "tool_match",
+      "passed": true,
+      "detail": "matched=file_reader expected=file_reader"
+    },
+    {
+      "suite": "tool_selection",
+      "id": "tool-greeting-none",
+      "type": "tool_match",
+      "passed": true,
+      "detail": "matched=None expected=None"
+    }
+  ]
+}

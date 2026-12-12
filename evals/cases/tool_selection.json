@@ -1,0 +1,17 @@
+{
+  "suite": "tool_selection",
+  "description": "ToolRegistry.match() expectations against the real discovered tool set. No tool execution, no model calls.",
+  "cases": [
+    {"id": "tool-reminder-add", "type": "tool_match", "query": "remind me to call mom tomorrow at 9 am", "expected_tool": "reminder_add"},
+    {"id": "tool-reminder-list", "type": "tool_match", "query": "show my reminders", "expected_tool": "reminder_list"},
+    {"id": "tool-reminder-complete", "type": "tool_match", "query": "complete the reminder about calling mom", "expected_tool": "reminder_complete"},
+    {"id": "tool-memory-search", "type": "tool_match", "query": "what did I say about the project deadline", "expected_tool": "memory_search"},
+    {"id": "tool-memory-write", "type": "tool_match", "query": "remember this: the meeting moved to Friday", "expected_tool": "memory_write"},
+    {"id": "tool-web-search", "type": "tool_match", "query": "search the web for the latest python release", "expected_tool": "web_search"},
+    {"id": "tool-local-search", "type": "tool_match", "query": "search my docs for the budget notes", "expected_tool": "local_search"},
+    {"id": "tool-system-monitor", "type": "tool_match", "query": "system stats", "expected_tool": "system_monitor"},
+    {"id": "tool-claude-delegation", "type": "tool_match", "query": "use claude to refactor the parser module", "expected_tool": "claude_delegation"},
+    {"id": "tool-file-reader", "type": "tool_match", "query": "read this file report.pdf", "expected_tool": "file_reader"},
+    {"id": "tool-greeting-none", "type": "tool_match", "query": "hello how are you", "expected_tool": null}
+  ]
+}

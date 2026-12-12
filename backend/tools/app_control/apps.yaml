@@ -1,0 +1,64 @@
+# tools/app_control/apps.yaml
+#
+# The ONLY apps AURA is allowed to open/close/focus/control. Nothing here
+# grants shell access — AppControlTool (tools/implementations/app_control_tool.py)
+# only ever calls executor.perform(app, action) with an app dict looked up
+# from this file and an action already checked against that app's own
+# `actions` list. Adding a new app is just adding an entry here.
+#
+# Fields:
+#   name        display name
+#   aliases     natural-language phrases that resolve to this app
+#   executable  absolute path to a .exe (Windows) — used for open/close/focus
+#   command     a shell command instead of an executable
+#   url         a URL to open instead of a local executable
+#   actions     whitelist of actions this app supports
+
+apps:
+  brave:
+    name: "Brave Browser"
+    aliases: ["brave", "brave browser"]
+    executable: "C:\\Program Files\\BraveSoftware\\Brave-Browser\\Application\\brave.exe"
+    actions: [open, close, focus, open_url]
+
+  claude_code:
+    name: "Claude Code"
+    aliases: ["claude", "claude code", "claude terminal"]
+    # NOTE: deliberately NO `command` here. This app has no generic
+    # executor.perform() launch path at all — "open" is special-cased in
+    # AppControlTool.run() (see app_control_tool.py's _CLAUDE_CODE_APP_KEY
+    # branch) to go through claude_agent.runner.open_interactive_session()
+    # against the most recently registered session, the exact same
+    # managed mechanism ClaudeDelegationTool's "open last session" phrase
+    # already uses. This is intentional: App Control must never be able
+    # to spawn an unmanaged `claude` process outside claude_agent's own
+    # session registry. If a bare `command: "claude"` is ever re-added
+    # here, it will bypass that registry again — don't.
+    actions: [open]
+
+  steam:
+    name: "Steam"
+    aliases: ["steam"]
+    executable: "C:\\Program Files (x86)\\Steam\\steam.exe"
+    actions: [open, close, focus]
+
+  valorant:
+    name: "VALORANT"
+    aliases: ["valorant", "val"]
+    executable: "C:\\Riot Games\\VALORANT\\live\\VALORANT.exe"
+    actions: [open]
+
+  youtube_music:
+    name: "YouTube Music"
+    aliases: ["youtube music", "yt music"]
+    url: "https://music.youtube.com"
+    # search/play deliberately NOT included yet — see
+    # README_INTEGRATION.md "Phase 2" note. Opening the site is safe and
+    # trivial; autonomously finding+playing a specific song needs either
+    # UI automation of the desktop app or a Playwright browser flow, and
+    # shouldn't be faked as a one-line action here.
+    actions: [open, open_url]
+
+# Copy this block per new app you want AURA to control. Executable paths
+# are machine-specific (yours, G:\... layout) — verify each path before
+# relying on `open` succeeding.

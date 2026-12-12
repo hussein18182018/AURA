@@ -1,0 +1,13 @@
+{
+  "projects": [
+    "AURA — personal AI assistant ecosystem: React frontend (AuraHUD), Python backend"
+  ],
+  "communication_preferences": [
+    "prefers direct, technical answers over hand-holding",
+    "wants root causes traced before fixes are applied",
+    "dislikes hardcoded/templated responses — values genuine, varied reasoning"
+  ],
+  "architectural_principles": [
+    "all logic and reasoning lives on the PC side, in a single orchestrator — never a second AI"
+  ]
+}

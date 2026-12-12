@@ -1,0 +1,14 @@
+{
+  "suite": "skill_and_error_handling",
+  "description": "Skill resolver lookups and graceful null/empty handling. No model calls.",
+  "cases": [
+    {"id": "skill-by-name-secretary", "type": "skill_by_name", "name": "secretary", "expected_skill": "secretary"},
+    {"id": "skill-by-name-case-insensitive", "type": "skill_by_name", "name": "RESEARCHER", "expected_skill": "researcher"},
+    {"id": "skill-by-task-type-research", "type": "skill_by_task_type", "task_type": "research", "expected_skill": "researcher"},
+    {"id": "skill-by-task-type-advisor", "type": "skill_by_task_type", "task_type": "advisor", "expected_skill": "advisor"},
+    {"id": "skill-missing-by-name", "type": "skill_by_name", "name": "no-such-skill-eval", "expected_skill": null},
+    {"id": "error-registry-get-missing", "type": "registry_get", "name": "no_such_tool_eval", "expected_tool": null},
+    {"id": "error-registry-match-from-empty", "type": "registry_match_from", "query": "show my reminders", "allowed_names": [], "expected_tool": null},
+    {"id": "error-resolver-query-unrelated", "type": "skill_by_query", "query": "completely unrelated query about weather", "expected_skill": null}
+  ]
+}

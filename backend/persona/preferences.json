@@ -1,0 +1,6 @@
+{
+  "units": "metric",
+  "currency": "USD",
+  "reminder_lead_time_days": 1,
+  "preferred_detail_level": "technical"
+}

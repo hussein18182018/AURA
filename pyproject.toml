@@ -1,0 +1,86 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aura"
+version = "0.2.0"
+description = "AURA - Personal local-first AI assistant with voice, memory, and tool use"
+readme = "README.md"
+license = {text = "Proprietary - Personal Project"}
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.111",
+    "uvicorn[standard]>=0.30",
+    "httpx>=0.27",
+    "pydantic>=2.7",
+    "pydantic-settings>=2.3",
+    "sentence-transformers>=3.0",
+    "faiss-cpu>=1.8",
+    "numpy>=1.26",
+    "pynvml>=11.5",
+    "psutil>=5.9",
+    "pypdf>=4.2",
+    "beautifulsoup4>=4.12",
+    "python-docx>=1.0",
+    "reportlab>=4.0",
+    "PyYAML>=6.0",
+    "python-multipart>=0.0.9",
+    "duckduckgo-search>=2.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4",
+    "pytest-asyncio>=0.21",
+    "pytest-mock>=3.11",
+    "ruff>=0.5",
+    "mypy>=1.10",
+    "types-psutil>=5.9",
+]
+
+[project.urls]
+Homepage = "https://github.com/yourusername/aura"
+Repository = "https://github.com/yourusername/aura"
+Issues = "https://github.com/yourusername/aura/issues"
+
+[tool.setuptools.packages.find]
+where = ["backend"]
+include = ["*"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = "-v --tb=short"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+select = ["E", "F", "I", "W", "UP", "B", "C4", "PTH", "T20"]
+ignore = ["E501", "B008"]
+exclude = [".venv", "node_modules", "dist", "build", ".aura", "memory/store", "scripts"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+skip-magic-trailing-comma = true
+
+[tool.mypy]
+python_version = "3.11"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = false
+ignore_missing_imports = true
+exclude = [
+    ".venv",
+    "node_modules",
+    "dist",
+    "build",
+    ".aura",
+    "memory/store",
+    "scripts",
+    "tests",
+]

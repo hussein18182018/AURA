@@ -1,0 +1,24 @@
+{
+  "suite": "tool_execution",
+  "description": "Deterministic reminder lifecycle against a temporary SQLite DB (runner patches memory.reminders.DB_PATH). No model calls.",
+  "cases": [
+    {
+      "id": "reminder-lifecycle",
+      "type": "reminder_lifecycle",
+      "steps": [
+        {"op": "add", "text": "call mom", "due_date": "2099-01-01", "time_str": "09:00"},
+        {"op": "assert_listed", "text_contains": "call mom"},
+        {"op": "complete_first_with_text", "text_contains": "call mom"},
+        {"op": "assert_not_listed", "text_contains": "call mom"}
+      ]
+    },
+    {
+      "id": "reminder-add-second",
+      "type": "reminder_lifecycle",
+      "steps": [
+        {"op": "add", "text": "submit report", "due_date": "2099-01-02"},
+        {"op": "assert_listed", "text_contains": "submit report"}
+      ]
+    }
+  ]
+}

@@ -10,8 +10,8 @@ See `docs/INSTALLATION.md` for the full setup. Short version:
 
 ```bash
 # Backend (from repo root, with your venv active)
-pip install -r requirements.txt
-pip install -e ".[dev]"        # pytest, ruff, mypy
+pip install -r requirements-dev.txt   # runtime deps + pytest
+# optional lint/type tooling: pip install -e ".[dev]"
 
 # Frontend
 cd frontend

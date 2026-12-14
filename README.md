@@ -105,7 +105,7 @@ pip install -r ../requirements.txt
 
 # Frontend
 cd ../frontend
-npm install
+npm ci            # reproducible install from package-lock.json
 ```
 
 ### 2. Environment Configuration
@@ -170,20 +170,15 @@ AURA_HYBRID_THRESHOLD=0.85  # >= this → Hybrid (MoE draft + Dense refine)
 ## 🧪 Running Tests
 
 ```bash
-# From repo root
-cd backend
+# From repo root (venv active)
+pip install -r requirements-dev.txt
 
-# Install test dependencies
-pip install pytest pytest-asyncio pytest-mock
-
-# Run all tests
-pytest ../tests -v
+# Run all tests + offline evaluations
+python -m pytest tests -q
+python evals/run_evals.py
 
 # Run specific test file
-pytest ../tests/test_reminders.py -v
-
-# Run with coverage (optional)
-pytest ../tests --cov=. --cov-report=term-missing
+python -m pytest tests/test_reminders.py -q
 ```
 
 ### Test Structure

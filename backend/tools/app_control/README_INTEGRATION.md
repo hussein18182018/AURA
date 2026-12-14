@@ -1,86 +1,71 @@
-# App Control — integration steps
+# App Control — current integration notes
 
-## 1. Where each file goes
+App control is fully integrated into standalone AURA; no manual setup
+steps remain. This note records how the pieces fit together so future
+changes keep the same boundaries.
 
-```
-AURA/
-├── tools/
-│   ├── app_control/
-│   │   ├── __init__.py          (empty file — just create it)
-│   │   ├── apps.yaml
-│   │   ├── registry.py
-│   │   └── executor.py
-│   │
-│   └── implementations/
-│       └── app_control_tool.py   <- auto-discovered by tools/registry.py
-```
-
-Copy `apps.yaml`, `registry.py`, `executor.py` into a new `tools/app_control/`
-folder (add an empty `__init__.py` there too), and copy `app_control_tool.py`
-into your existing `tools/implementations/`. Nothing else needs to change —
-`ToolRegistry._discover()` in `tools/registry.py` already walks every module
-under `tools/implementations/` and auto-registers any `Tool` subclass it
-finds, so `AppControlTool` becomes available the next time the backend
-restarts, with zero orchestrator changes.
-
-## 2. One small addition to `core/response_formatter.py`
-
-So the app-control result renders as a clean confirmation instead of the
-model re-paraphrasing raw success/failure JSON, add this next to the
-existing `_format_reminder_*` functions:
-
-```python
-def _format_app_control(data: dict) -> Optional[str]:
-    app = data.get("app", "the app")
-    action = data.get("action", "action")
-    if data.get("success"):
-        return _wrap_aura(f"\u2713 {data.get('message', f'{action} succeeded for {app}')}")
-    return _wrap_aura(f"\u2717 {data.get('message', f'Could not {action} {app}')}")
-```
-
-And register it in `_FORMATTERS`:
-
-```python
-_FORMATTERS = {
-    ...,
-    "app_control_result": _format_app_control,
-}
-```
-
-## 3. Dependencies
+## Layout
 
 ```
-pip install pyyaml psutil --break-system-packages
-# optional, needed only for `focus`:
-pip install pywin32 --break-system-packages
+backend/tools/
+├── app_control/
+│   ├── apps.yaml        # allowlist: apps + aliases + permitted actions
+│   ├── registry.py      # AppRegistry: the single validation point
+│   ├── executor.py      # the only module that touches the OS
+│   └── README_INTEGRATION.md  (this file)
+└── implementations/
+    └── app_control_tool.py   # auto-discovered by tools/registry.py
 ```
 
-`psutil` is already a dependency elsewhere in this repo (`system_monitor.py`,
-`websocket.py`), so it's likely already installed.
+`ToolRegistry._discover()` registers any `Tool` subclass under
+`tools/implementations/`, so `AppControlTool` needs no wiring. Its
+trigger patterns are built from `apps.yaml` aliases at startup —
+adding an app (or alias) to `apps.yaml` is enough for AURA to
+recognize "open/close/focus \<app\>".
 
-## 4. Verify
+## Flow and safety boundary
 
-- `GET /system/capabilities` — `app_control` should show up in `tools.items`
-  with `status: "ready"` (or list any missing executables by name, so a
-  wrong path in `apps.yaml` is visible instead of silently failing later).
-- Try `"open brave"`, `"open steam"`, `"open claude code"` in chat.
-- Try `"close steam"` while it's running.
-- Try `"focus brave"` (needs pywin32; without it you'll get an honest
-  "pywin32 isn't installed" message, not a silent no-op).
+```
+chat → Orchestrator → ToolRegistry.match() → AppControlTool
+     → AppRegistry (app exists? action allowed for that app?)
+     → executor.perform(app, action) → OS
+```
 
-## 5. What's deliberately NOT built yet (Phase 2+)
+- The model never supplies a shell command. `AppControlTool` resolves
+  the app by alias and the action by phrase, `AppRegistry` rejects
+  unknown apps (`AppNotFoundError`) and disallowed actions
+  (`ActionNotAllowedError`), and only then does `executor.py` act.
+- Results render through the `app_control_result` formatter in
+  `backend/core/response_formatter.py`.
+- `GET /system/capabilities` surfaces `app_control` status, including
+  allowlisted apps whose executable path does not exist on this
+  machine (`AppRegistry.missing_executables()`).
 
-- **`youtube_music: search` / `play`** — actually finding and playing a
-  specific song needs either UI automation of the desktop app or a
-  Playwright-driven browser flow (search the page, click the first result).
-  That's a meaningfully bigger and more fragile piece than "launch an exe" —
-  build and test it as its own follow-up once basic open/close/focus is
-  confirmed working on your machine.
-- **Adapters folder** (`adapters/base.py`, `brave.py`, etc. from your
-  original sketch) — not needed yet. `executor.py`'s four generic actions
-  (open/open_url/close/focus) cover every app in `apps.yaml` today. Add a
-  per-app adapter only when an app needs logic none of those four generic
-  actions can express (e.g. Steam's `open_game`) — YAGNI until then.
-- **Valorant's anti-cheat driver** may block `psutil`/`pywin32` from seeing
-  or focusing its window while a match is running — untested, worth
-  verifying before relying on `focus`/`close` for it specifically.
+## Claude Code entry
+
+`claude_code` in `apps.yaml` intentionally has **no** `executable` or
+`command`: "open Claude Code" is special-cased in `AppControlTool` to
+`claude_agent.runner.open_interactive_session()` against the most
+recent managed Claude session. Do not add a bare launch command for
+it — that would spawn an unmanaged process outside the session
+registry. See `docs/SECURITY.md`.
+
+## Dependencies
+
+`PyYAML` and `psutil` (both in `requirements.txt`). The `focus`
+action additionally uses `pywin32` on Windows when available and
+degrades to an honest error without it; `pywin32` is not a hard
+dependency.
+
+## Deliberately not built
+
+- **`youtube_music` search/play:** `apps.yaml` allows only `open` /
+  `open_url` for YouTube Music. Finding and playing a specific song
+  would need desktop UI automation or a browser-automation flow; it
+  is intentionally not faked with a one-line action.
+- **Per-app adapters:** the generic `open` / `open_url` / `close` /
+  `focus` actions cover every allowlisted app today. Add a per-app
+  adapter only when an app needs logic none of those can express.
+- **Game anti-cheat windows (e.g. VALORANT):** process/window focus
+  operations may be blocked while a match is running; treat
+  `focus`/`close` for such apps as best-effort.

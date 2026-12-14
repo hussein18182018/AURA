@@ -32,12 +32,23 @@ source .venv/bin/activate
 pip install -r ../requirements.txt
 ```
 
-For development (tests, lint, types), install the dev extras instead,
-from the repository root:
+For development/testing, install the dev requirements instead (this
+includes the runtime requirements plus `pytest`), from the repository
+root:
 
 ```bash
-pip install -e ".[dev]"
+pip install -r requirements-dev.txt
 ```
+
+Optional lint/type tooling (`ruff`, `mypy`) is declared in the
+`[project.optional-dependencies] dev` group in `pyproject.toml`
+(`pip install -e ".[dev]"`) and is not needed to run the app or tests.
+
+Dependency notes: `pydantic`/`pydantic-settings` are used directly
+(request models in `backend/api/`, `Settings` in
+`backend/config/settings.py`), and `faiss-cpu` is used directly by
+`backend/memory/vector_store.py` — all three are genuine runtime
+dependencies, not transitive-only.
 
 Note: the first RAG/embeddings use downloads the
 `sentence-transformers/all-MiniLM-L6-v2` model (handled by the

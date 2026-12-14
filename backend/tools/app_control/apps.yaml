@@ -52,13 +52,13 @@ apps:
     name: "YouTube Music"
     aliases: ["youtube music", "yt music"]
     url: "https://music.youtube.com"
-    # search/play deliberately NOT included yet — see
-    # README_INTEGRATION.md "Phase 2" note. Opening the site is safe and
-    # trivial; autonomously finding+playing a specific song needs either
-    # UI automation of the desktop app or a Playwright browser flow, and
+    # search/play deliberately NOT included — see README_INTEGRATION.md
+    # ("Deliberately not built"). Opening the site is safe and trivial;
+    # autonomously finding+playing a specific song needs either UI
+    # automation of the desktop app or a Playwright browser flow, and
     # shouldn't be faked as a one-line action here.
     actions: [open, open_url]
 
 # Copy this block per new app you want AURA to control. Executable paths
-# are machine-specific (yours, G:\... layout) — verify each path before
+# are machine-specific absolute paths — verify each path exists before
 # relying on `open` succeeding.

@@ -4,6 +4,21 @@ This file tracks the main changes I've made to AURA. I follow the [Keep a Change
 
 ## [Unreleased]
 
+- Post-publication cleanup: removed the boot/loading sound asset
+  (license/source unverifiable) and its playback code; the loading
+  screen animation is unchanged. Removed unused frontend assets
+  (`hero.png`, `react.svg`, `vite.svg`, `flora_online.png`).
+- Added `requirements-dev.txt` (runtime requirements + `pytest`) for a
+  reproducible fresh-clone test workflow; updated installation/testing
+  docs to match.
+- Replaced the frontend template `README.md` with AURA-specific docs;
+  rewrote `backend/tools/app_control/README_INTEGRATION.md` to describe
+  the current integrated app-control design; generalized
+  `memory/docs/aura_hardware.md` into a reference-configuration note
+  without machine-specific details.
+- Added GitHub Actions CI (`.github/workflows/ci.yml`): backend tests +
+  offline evaluations on Python 3.11, frontend `npm ci` + build on
+  Node 20.
 - Added unit tests covering the router, tool registry, approval policy, settings, temporary RAG storage, and API validation, including error cases and mocked providers.
 - Added `docs/INSTALLATION.md`, `docs/TESTING.md`, `docs/SECURITY.md`, `CONTRIBUTING.md`, and this changelog to make the project easier to set up, test, and contribute to.
 - Corrected the backend startup command in the README to use `uvicorn api.main:app`, since `api.main` doesn't provide a `python -m` entry point.

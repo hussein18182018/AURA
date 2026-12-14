@@ -9,17 +9,31 @@ network, and no cloud credentials are required:
 
 ## Running the tests
 
-Install the test dependencies (from the repository root):
+Install the development dependencies (runtime requirements + `pytest`)
+from the repository root:
 
 ```bash
-pip install -e ".[dev]"        # or: pip install pytest pytest-asyncio pytest-mock
+pip install -r requirements-dev.txt
 ```
 
-Then run the suite **from the repository root**:
+Then run the suite **and** the offline evaluations from the repository
+root:
 
 ```bash
 python -m pytest tests -q
+python evals/run_evals.py
 ```
+
+Notes:
+
+- The tests do not require `pytest-asyncio` (async code under test is
+  driven with `asyncio.run`); `pyproject.toml` sets `asyncio_mode =
+  "auto"`, which is simply inactive without the plugin.
+- Importing the backend pulls in `sentence-transformers` (via
+  `backend/models/embeddings.py`, imported by `backend/memory/rag.py`),
+  so `torch` (a `sentence-transformers` dependency) must be installed —
+  but no embedding *model* is downloaded during tests: the embedder is
+  either faked or never instantiated.
 
 (`tests/conftest.py` puts `backend/` on `sys.path`, so running from
 the repository root works. Running `python -m pytest ../tests` from
@@ -72,6 +86,23 @@ Writes `evals/results/eval_<timestamp>.json` and exits non-zero on any
 failure. See `docs/EVALUATION.md` for the case categories and an
 important note on interpreting the results (regression suite, not an
 accuracy benchmark).
+
+## Continuous integration
+
+`.github/workflows/ci.yml` runs on pushes and pull requests to `main`:
+
+- **Backend job:** Python 3.11, installs `requirements-dev.txt`
+  (with a CPU-only `torch` wheel — importing the backend requires
+  `sentence-transformers`, but the tests never run inference and no
+  embedding model is downloaded), then runs `python -m pytest tests -q`
+  and `python evals/run_evals.py`. No Ollama, GPU, API keys, or
+  credentials are needed.
+- **Frontend job:** Node 20, `npm ci` from `frontend/package-lock.json`,
+  then `npm run build`.
+
+The workflow was added after verifying the same commands locally; its
+first GitHub run happens on the next push (no badge is shown until a
+run exists).
 
 ## Lint / types
 

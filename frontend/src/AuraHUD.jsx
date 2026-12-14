@@ -3,7 +3,6 @@ import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { Mic } from "lucide-react";
 import { ArrowUp } from "lucide-react";
-import bootSound from "./assets/Loading screen sound.mp3";
 
 /* ============================================================
    AURA — Adaptive Unified Reasoning Agent
@@ -2359,7 +2358,6 @@ function BootSequence({ done, onDone }) {
   const [phase, setPhase] = useState(0); // 0 loading, 1 welcome, 2 materialize, 3 handoff
   const [lineIdx, setLineIdx] = useState(0);
   const [progress, setProgress] = useState(0);
-  const bootAudioRef = useRef(null);
 
   useEffect(() => {
     const lineIv = setInterval(() => setLineIdx((i) => Math.min(i + 1, BOOT_LINES.length - 1)), 430);
@@ -2367,31 +2365,6 @@ function BootSequence({ done, onDone }) {
     const t0 = setTimeout(() => setPhase(1), 2300);
     return () => { clearInterval(lineIv); clearInterval(progIv); clearTimeout(t0); };
   }, []);
-
-  // AURA boot sound — kicks off with the loading sequence, single pass, and
-  // tears down cleanly. new Audio() + a caught play() lets Electron autoplay
-  // naturally while a browser that blocks autoplay just fails silently.
-  useEffect(() => {
-    const audio = new Audio(bootSound);
-    audio.volume = 0.5;      // ~50%, in the 40–60% HUD sweet spot
-    audio.loop = false;      // one boot pass, no looping
-    bootAudioRef.current = audio;
-    const playPromise = audio.play();
-    if (playPromise !== undefined) playPromise.catch(() => {});
-    return () => {
-      audio.pause();
-      audio.currentTime = 0;
-      bootAudioRef.current = null;
-    };
-  }, []);
-
-  // Cut the sound the instant the HUD starts its handoff crossfade.
-  useEffect(() => {
-    if (done && bootAudioRef.current) {
-      bootAudioRef.current.pause();
-      bootAudioRef.current.currentTime = 0;
-    }
-  }, [done]);
 
   useEffect(() => {
     if (phase === 1) { const t = setTimeout(() => setPhase(2), 1900); return () => clearTimeout(t); }
